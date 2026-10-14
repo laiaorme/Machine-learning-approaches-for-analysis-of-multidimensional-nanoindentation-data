@@ -57,8 +57,10 @@ Thumbs.db
 # Experimental datasets
 # Available separately on Zenodo
 # ============================================================
-
-/Data/
+# Experimental data: ignore everything except Python scripts
+/Data/**
+!/Data/**/
+!/Data/**/*.py
 
 # Workflow-specific generated datasets
 **/ResNet_testing/data/
