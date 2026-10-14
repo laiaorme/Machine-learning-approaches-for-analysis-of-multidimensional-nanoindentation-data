@@ -1,0 +1,27 @@
+
+# Numerical computing and data handling
+numpy
+pandas
+scipy
+
+# Machine learning and dimensionality reduction
+scikit-learn
+joblib
+
+# Visualization
+matplotlib
+Pillow
+
+# Time-series image encoding (GASF)
+pyts
+
+# Model explainability
+shap
+
+# Excel files
+openpyxl
+
+# Jupyter notebooks
+jupyter
+ipykernel
+ipywidgets

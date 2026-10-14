@@ -1,0 +1,119 @@
+
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ============================================================
+# IDEs and editors
+# ============================================================
+
+.idea/
+.vscode/
+*.iml
+
+# ============================================================
+# Jupyter
+# ============================================================
+
+.ipynb_checkpoints/
+
+# ============================================================
+# Windows / macOS system files
+# ============================================================
+
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# ============================================================
+# Temporary and backup files
+# ============================================================
+
+*.log
+*.tmp
+*.temp
+*.bak
+~$*
+
+# ============================================================
+# Experimental datasets
+# Available separately on Zenodo
+# ============================================================
+
+/Data/
+
+# Workflow-specific generated datasets
+**/ResNet_testing/data/
+**/Train_generated_images/
+
+# ============================================================
+# Models, predictions, and results
+# Available separately on Zenodo
+# ============================================================
+
+/Outputs/
+
+# Model files generated outside the main output directory
+*.pth
+*.pt
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+
+# Legacy or workflow-specific output directories
+**/outputs/
+**/results/
+**/models/
+**/trained_models/
+
+**/Plot_results/
+**/plots/
+**/plots_tests/
+**/figures_output/
+**/grad_cam_images/
+**/outputs_gmm_pca/
+**/outputs_kmeans_pca/
+**/outputs_pca_evr/
+
+# ============================================================
+# Generated spreadsheets
+# ============================================================
+
+**/Results_*.xlsx
+**/results_*.xlsx
+**/metrics_*.xlsx
+**/cv_*.xlsx
+**/testsplit_outputs_*.xlsx
+**/oof_probabilities_*.xlsx
+**/femto_results_*.xlsx
+**/cluster_assignments_*.txt
+
+# ============================================================
+# Generated figures and explainability outputs
+# ============================================================
+
+**/kde_*.png
+**/reliability_*.png
+**/scatter_*.png
+**/layerwise_relevance_*.png
+**/layerwise_relevance_*.txt
+**/best_layer_*.txt
