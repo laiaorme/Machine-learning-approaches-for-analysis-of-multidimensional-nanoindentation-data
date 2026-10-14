@@ -31,7 +31,7 @@ project-root/
 │   ├── RF/
 │   │   ├── 01_train_test/
 │   │   ├── 02_predict_new_map/
-│   │   └──  03_interpretability/
+│   │   └── 03_interpretability/
 │   │
 │   ├── CNN/
 │   │   ├── 01_curves_to_images/
