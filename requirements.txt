@@ -1,27 +1,30 @@
+# Versions with which the published results were reproduced (Python 3.12).
+# scikit-learn 1.5.0 and NumPy 1.26.4 reproduce the trained Random Forest exactly.
+# PyTorch is installed separately: see requirements-cuda.txt.
 
 # Numerical computing and data handling
-numpy
-pandas
-scipy
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
 
 # Machine learning and dimensionality reduction
-scikit-learn
-joblib
+scikit-learn==1.5.0
+joblib==1.6.0
 
 # Visualization
-matplotlib
-Pillow
+matplotlib==3.9.4
+Pillow==13.0.0
 
 # Time-series image encoding (GASF)
-pyts
+pyts==0.13.0
 
 # Model explainability
-shap
+shap==0.46.0
 
 # Excel files
-openpyxl
+openpyxl==3.1.5
 
-# Jupyter notebooks
+# Jupyter notebooks (do not affect the results)
 jupyter
 ipykernel
 ipywidgets
