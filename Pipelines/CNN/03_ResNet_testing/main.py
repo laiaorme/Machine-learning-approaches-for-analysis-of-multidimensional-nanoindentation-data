@@ -33,9 +33,11 @@ RESULTS_PATH = (
 
 def main():
     target_curves = ["Hardness", "Stiffness"]
+    # Same window as the training images: every point above 10 nm contact
+    # depth, complete loading segment (no upper limit).
     depth_windows = {
-        "Hardness": (0.02, 0.1),
-        "Stiffness": (0.02, 0.1),
+        "Hardness": (0.01, float("inf")),
+        "Stiffness": (0.01, float("inf")),
     }
 
     early_min_depth = 0.01

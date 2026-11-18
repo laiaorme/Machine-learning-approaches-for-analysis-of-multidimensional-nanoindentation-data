@@ -416,16 +416,16 @@ def infer_from_txt_folder_mc(
             "T": int(T),
             "Predicted_mean": predicted if accepted else "unknown",
             "Accepted": accepted,
-            "Confidence_mean": round(max_probability, 6),
-            "Class_0_mean": round(float(mean_probs[0]), 6),
-            "Class_1_mean": round(float(mean_probs[1]), 6),
-            "Class_0_std": round(float(std_probs[0]), 6),
-            "Class_1_std": round(float(std_probs[1]), 6),
-            "H_mean": round(predictive_entropy, 6),
-            "mean_H": round(mean_entropy, 6),
-            "mutual_info": round(mutual_information, 6),
-            "logit_diff_mean": round(z_mean, 6),
-            "logit_diff_std": round(z_std, 6),
+            "Confidence_mean": float(max_probability),
+            "Class_0_mean": float(mean_probs[0]),
+            "Class_1_mean": float(mean_probs[1]),
+            "Class_0_std": float(std_probs[0]),
+            "Class_1_std": float(std_probs[1]),
+            "H_mean": float(predictive_entropy),
+            "mean_H": float(mean_entropy),
+            "mutual_info": float(mutual_information),
+            "logit_diff_mean": float(z_mean),
+            "logit_diff_std": float(z_std),
         }
 
         # ----------------------------------------------------
@@ -450,11 +450,11 @@ def infer_from_txt_folder_mc(
                 "Predicted_mean_cal": (
                     predicted_cal if accepted else "unknown"
                 ),
-                "Confidence_mean_cal": round(max_cal, 6),
-                "Class_0_mean_cal": round(float(mean_cal[0]), 6),
-                "Class_1_mean_cal": round(float(mean_cal[1]), 6),
-                "Class_0_std_cal": round(float(std_cal[0]), 6),
-                "Class_1_std_cal": round(float(std_cal[1]), 6),
+                "Confidence_mean_cal": float(max_cal),
+                "Class_0_mean_cal": float(mean_cal[0]),
+                "Class_1_mean_cal": float(mean_cal[1]),
+                "Class_0_std_cal": float(std_cal[0]),
+                "Class_1_std_cal": float(std_cal[1]),
             })
 
         rows.append(row)

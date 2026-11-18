@@ -90,7 +90,7 @@ The supervised dataset contains **1,078 manually reviewed indentation curves**, 
 | `0` | Binder-dominated | 490 |
 | `1` | WC-dominated | 588 |
 
-Ambiguous and transitional curves were excluded from supervised training. Both classification workflows use hardness and contact stiffness curves over a common depth interval of **20–100 nm**.
+Ambiguous and transitional curves were excluded from supervised training. Both classification workflows use hardness and contact stiffness curves. The PCA–Random Forest reads the **20–100 nm** contact-depth interval; the CNN reads **every point above 10 nm** contact depth, over the complete loading segment, which is the window the published network was trained on.
 
 ### Data organization
 
@@ -138,7 +138,7 @@ The script requires access to the original export from its working directory.
 
 ## 3. Requirements and computational environment
 
-The workflows are implemented in Python. The associated study reports using **Python 3.11.9**.
+The workflows are implemented in Python. The published results were reproduced with **Python 3.12**, **scikit-learn 1.5.0** and **NumPy 1.26.4**; the trained Random Forest is reproduced exactly with these versions, and the versions of the other libraries are pinned in `requirements.txt`.
 
 Dependencies are organized into two files:
 
@@ -262,7 +262,7 @@ Location: `Pipelines/CNN/01_curves_to_images/`
 | `GAF-generate-train-images.py` | Converts labeled hardness and stiffness curves into GASF images |
 | `visualize-single-test.py` | Visualizes the curve-to-image transformation for an individual test |
 
-The preprocessing procedure includes depth filtering, Savitzky–Golay smoothing, normalization, and GASF transformation.
+The preprocessing procedure includes depth filtering, Savitzky–Golay smoothing, normalization, and GASF transformation. The depth window is every point above 10 nm contact depth, over the complete loading segment (`DEPTH_WINDOWS` in the script); images generated with another window do not match the trained network, and the inference script `03_ResNet_testing/main.py` uses the same window.
 
 Each indentation test generates two images, one for hardness and one for stiffness, which are resized to 224 × 224 pixels for the ResNet34 architecture.
 
