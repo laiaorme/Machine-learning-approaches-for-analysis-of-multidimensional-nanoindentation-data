@@ -45,11 +45,13 @@ GAF_METHOD = "summation"
 POLYORDER = 3
 MAX_WINDOW = 51
 
-# Depth windows in micrometers (strict inequalities)
+# Depth windows in micrometers (strict inequalities).
+# The published network was trained on every point above 10 nm contact depth,
+# over the complete loading segment (no upper limit).
 DEPTH_WINDOWS = {
     "Load": (0.005, 0.1),
-    "Hardness": (0.02, 0.1),
-    "Stiffness": (0.02, 0.1),
+    "Hardness": (0.01, float("inf")),
+    "Stiffness": (0.01, float("inf")),
 }
 
 # ------------------------------------------------------------
