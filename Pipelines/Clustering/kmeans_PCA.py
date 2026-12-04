@@ -17,11 +17,13 @@ from clustering_utils import (
 # User configuration
 # ------------------------------------------------------------
 
-FEATURE_MODE = "curves_HE"  # "curves_HE" or "HE_only"
-USE_PCA = True
+# Article setting (Fig. 3d, Supp. Fig. 8): depth-averaged hardness only,
+# two clusters (Fig. 3e uses N_CLUSTERS = 3 with K-means).
+FEATURE_MODE = "H_only"  # "H_only", "HE_only" or "curves_HE"
+USE_PCA = False
 
-PCA_COMPONENTS = 4
-N_CLUSTERS = 4
+PCA_COMPONENTS = 4  # used only when USE_PCA = True
+N_CLUSTERS = 2
 
 TARGET_ARRAY = 17
 TARGET_LEN = 169

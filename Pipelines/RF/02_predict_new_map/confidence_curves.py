@@ -70,7 +70,7 @@ cmapE = LinearSegmentedColormap.from_list(
     "gray_to_purple", ["silver", "purple"]
 )
 
-laia_cmap = LinearSegmentedColormap.from_list(
+phase_cmap = LinearSegmentedColormap.from_list(
     "wc_probability",
     [(0.0, "royalblue"), (0.5, "silver"), (1.0, "tomato")],
     N=256,
@@ -390,7 +390,7 @@ plot_family(
     "Hardness (GPa)",
     hardness_getter,
     prob1,
-    laia_cmap,
+    phase_cmap,
     prob_norm,
     "WC probability",
 )
@@ -410,7 +410,7 @@ plot_family(
     r"Stiffness ($\times 10^{-4}$ N/m)",
     stiffness_getter,
     prob1,
-    laia_cmap,
+    phase_cmap,
     prob_norm,
     "WC probability",
 )

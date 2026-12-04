@@ -19,7 +19,7 @@ PROJECT_ROOT = PIPELINES_DIR.parent
 
 METRICS_FILE = (
     PROJECT_ROOT / "Outputs" / "CNN"
-    / "test_set_results" / "metrics_CNN.xlsx"
+    / "trained_models" / "training_log.xlsx"
 )
 
 # ------------------------------------------------------------

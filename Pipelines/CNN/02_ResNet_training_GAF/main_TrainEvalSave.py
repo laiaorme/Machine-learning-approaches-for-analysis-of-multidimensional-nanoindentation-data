@@ -16,7 +16,7 @@ from torch.optim.lr_scheduler import StepLR
 from custom_dataset import CustomDataset
 from multiresnet34 import MultiResNet34
 from utils import (
-    split_dataset_stratify_label_and_rate,
+    split_dataset,
     evaluate_model,
     train_model,
     count_classes,
@@ -44,27 +44,27 @@ MODEL_PATH = (
     MODELS_DIR / "Hardmetal-resnet34_custom-2curves.pth"
 )
 
-METRICS_PATH = TEST_RESULTS_DIR / "metrics_CNN.xlsx"
+METRICS_PATH = MODELS_DIR / "training_log.xlsx"
 
 
 # ------------------------------------------------------------
-# User config
+# User config (settings of the published model, Methods 3.2.1)
 # ------------------------------------------------------------
 
 NUM_CLASSES = 2
 CURVE_TYPES = ["Hardness", "Stiffness"]
 NUM_CURVES = len(CURVE_TYPES)
 
-# Strain-rate groups
-MAPS_RATE_SLOW = ("Map-A", "Map-B")
-MAPS_RATE_FAST = ("Map-C", "Map-D")
-
 # Training hyperparameters
 BATCH_SIZE = 32
-LEARNING_RATE = 1e-4
+LEARNING_RATE = 0.01
 NUM_EPOCHS = 25
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
+
+# StepLR: learning rate x0.1 every 10 epochs
+LR_STEP_SIZE = 10
+LR_GAMMA = 0.1
 
 # DataLoader
 NUM_WORKERS = 4
@@ -122,21 +122,19 @@ def main():
     print("Class_to_idx:", dataset.class_to_idx)
 
     # --------------------------------------------------------
-    # Stratified train/test split
+    # Random (unstratified) train/test split, seed 42
     # --------------------------------------------------------
 
-    print("Splitting dataset by label and strain-rate group...")
+    print("Splitting dataset at random (unstratified)...")
 
     train_loader, test_loader, train_subset, test_subset = (
-        split_dataset_stratify_label_and_rate(
+        split_dataset(
             dataset,
             batch_size=BATCH_SIZE,
             test_size=TEST_SIZE,
             random_state=RANDOM_STATE,
             num_workers=NUM_WORKERS,
             pin_memory=PIN_MEMORY,
-            maps_rate_slow=MAPS_RATE_SLOW,
-            maps_rate_fast=MAPS_RATE_FAST,
         )
     )
 
@@ -188,18 +186,17 @@ def main():
     # Loss, optimizer, and scheduler
     # --------------------------------------------------------
 
-    criterion = nn.CrossEntropyLoss(label_smoothing=0.05)
+    criterion = nn.CrossEntropyLoss()
 
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=LEARNING_RATE,
-        weight_decay=1e-4,
     )
 
     scheduler = StepLR(
         optimizer,
-        step_size=8,
-        gamma=0.5,
+        step_size=LR_STEP_SIZE,
+        gamma=LR_GAMMA,
     )
 
     # --------------------------------------------------------

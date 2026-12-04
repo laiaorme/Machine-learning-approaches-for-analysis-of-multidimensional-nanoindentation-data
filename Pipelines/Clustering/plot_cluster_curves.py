@@ -19,7 +19,7 @@ from clustering_utils import DATA_DIR, OUTPUT_ROOT
 # ------------------------------------------------------------
 
 METHOD = "KMeans"            # "KMeans" or "GMM"
-EXPERIMENT = "curves_HE_PCA"  # "HE_only", "curves_HE_no_PCA", etc.
+EXPERIMENT = "H_only"  # "H_only", "HE_only", "curves_HE_PCA", etc.
 
 SELECTED_CLUSTERS = None     # Example: [0, 1, 2, 3]
 SELECTED_TESTS = None        # Example: [569, 570, 571]

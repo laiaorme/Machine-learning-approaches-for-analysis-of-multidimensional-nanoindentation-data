@@ -345,8 +345,9 @@ def build_features(
     Build standardized clustering features.
 
     Modes:
+        H_only:    depth-averaged hardness only (Fig. 3, Supp. Fig. 8)
+        HE_only:   depth-averaged hardness and elastic modulus
         curves_HE: stiffness curves + hardness curves + H + E
-        HE_only:   scalar hardness and elastic modulus only
 
     The curves_HE mode retains the original scalar weighting.
     """
@@ -357,7 +358,10 @@ def build_features(
         ].to_numpy(dtype=float)
     )
 
-    if feature_mode == "HE_only":
+    if feature_mode == "H_only":
+        combined = scalar[:, :1]
+
+    elif feature_mode == "HE_only":
         combined = scalar
 
     elif feature_mode == "curves_HE":
@@ -381,7 +385,7 @@ def build_features(
 
     else:
         raise ValueError(
-            "feature_mode must be 'curves_HE' or 'HE_only'"
+            "feature_mode must be 'H_only', 'HE_only' or 'curves_HE'"
         )
 
     explained = None
@@ -419,8 +423,8 @@ def build_features(
 
 
 def experiment_name(feature_mode, use_pca):
-    if feature_mode == "HE_only" and not use_pca:
-        return "HE_only"
+    if feature_mode in ("H_only", "HE_only") and not use_pca:
+        return feature_mode
 
     suffix = "PCA" if use_pca else "no_PCA"
     return f"{feature_mode}_{suffix}"

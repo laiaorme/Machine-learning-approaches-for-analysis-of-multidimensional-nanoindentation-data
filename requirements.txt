@@ -1,27 +1,31 @@
+# Python 3.12
+# Exact stack used for the published PCA-Random Forest, clustering and validation results.
+# scikit-learn 1.5.0 and NumPy 1.26.4 are required to load the stored forest and PCA objects
+# in Outputs/RF/trained_models/ and to reproduce the reference forest exactly.
 
 # Numerical computing and data handling
-numpy
-pandas
-scipy
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
 
 # Machine learning and dimensionality reduction
-scikit-learn
-joblib
+scikit-learn==1.5.0
+joblib==1.6.0
 
-# Visualization
-matplotlib
-Pillow
-
-# Time-series image encoding (GASF)
-pyts
+# Visualization and images
+matplotlib==3.9.4
+Pillow==13.0.0
 
 # Model explainability
-shap
+shap==0.46.0
 
 # Excel files
-openpyxl
+openpyxl==3.1.5
 
-# Jupyter notebooks
-jupyter
-ipykernel
-ipywidgets
+# Time-series image encoding (GASF), CNN workflow only
+pyts==0.14.1
+
+# Optional, for the notebook in Pipelines/RF/03_interpretability/:
+# jupyter
+# ipykernel
+# ipywidgets

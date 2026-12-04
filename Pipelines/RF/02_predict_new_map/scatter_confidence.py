@@ -57,7 +57,7 @@ C_NAN = "white"
 # Colormap
 # ------------------------------------------------------------
 
-laia_cmap = LinearSegmentedColormap.from_list(
+phase_cmap = LinearSegmentedColormap.from_list(
     "wc_probability",
     [
         (0.0, "royalblue"),
@@ -67,7 +67,7 @@ laia_cmap = LinearSegmentedColormap.from_list(
     N=256,
 )
 
-laia_cmap.set_bad(C_NAN)
+phase_cmap.set_bad(C_NAN)
 
 norm_prob = Normalize(vmin=VMIN_PROB, vmax=VMAX_PROB)
 
@@ -201,7 +201,7 @@ if is_ok.any():
         X[is_ok],
         Y[is_ok],
         c=z[is_ok],
-        cmap=laia_cmap,
+        cmap=phase_cmap,
         norm=norm_prob,
         s=PIXEL_SIZE,
         marker="s",

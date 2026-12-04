@@ -190,6 +190,7 @@ def infer_from_txt_folder_mc(
     col_map=None,
     temp_T=None,
     debug_save_gaf=False,
+    use_amp=False,
 ):
     """
     Predict Map-E tests with T stochastic passes through the trained CNN.
@@ -201,6 +202,9 @@ def infer_from_txt_folder_mc(
     labeled as 'unknown'.
 
     The mean logit difference is exported for subsequent calibration.
+
+    use_amp enables float16 autocast on CUDA; it is off by default
+    (the published map-E results were computed in float32).
     """
     col_map = col_map or {}
     groups = _group_files_by_test(txt_data_dir)
@@ -227,7 +231,7 @@ def infer_from_txt_folder_mc(
 
     required = ["Depth", "Hardness", "Stiffness"]
     rows = []
-    use_amp = device.type == "cuda"
+    use_amp = use_amp and device.type == "cuda"
 
     for test_id, files in groups.items():
         parts = []

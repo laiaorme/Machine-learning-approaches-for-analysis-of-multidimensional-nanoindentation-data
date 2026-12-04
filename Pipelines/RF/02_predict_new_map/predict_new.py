@@ -172,7 +172,7 @@ def main():
 
     for i, file_path in enumerate(txt_files, start=1):
 
-        test_name = get_test_id(file_path)
+        test_name = Path(file_path).stem
 
         res = process_test_file(
             file_path,
@@ -243,6 +243,17 @@ def main():
 
         X_feat = np.hstack([Zs, Zh])
 
+        # PCA features of the valid indents (input of SHAP_analysis.ipynb)
+        feat_names = (
+            [f"Stiff_PC{k + 1}" for k in range(Zs.shape[1])]
+            + [f"Hard_PC{k + 1}" for k in range(Zh.shape[1])]
+        )
+        pd.DataFrame(
+            X_feat,
+            columns=feat_names,
+            index=pd.Index(names_ok, name="test_name"),
+        ).to_csv(PREDICTIONS_DIR / "X_mapE_feat.csv")
+
         # Prediction variability from tree resampling
         mean_p, std_p, ent, p05, p95 = rf_tree_mc_proba(
             clf,
@@ -286,8 +297,11 @@ def main():
     df_all = pd.DataFrame(rows)
 
     if not df_all.empty:
+        df_all["Test"] = df_all["test_name"].map(
+            lambda name: int(get_test_id(name))
+        )
         df_all = df_all.sort_values(
-            by="test_name"
+            by="Test"
         ).reset_index(drop=True)
 
     df_all.to_excel(pred_xlsx_path, index=False)

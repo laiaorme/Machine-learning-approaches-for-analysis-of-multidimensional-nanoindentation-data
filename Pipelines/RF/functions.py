@@ -123,7 +123,7 @@ def process_test_file(file_path, depth_min_nm=10.0, depth_max_nm=100.0, debug=Fa
     """
     Read a femto TXT file and return smoothed, normalized curves.
 
-    The logic is aligned with your plotting script:
+    Processing steps:
       - Detect the 'Index' header line.
       - Read with tab separator, using that line as header.
       - Skip the units line.
@@ -186,7 +186,7 @@ def process_test_file(file_path, depth_min_nm=10.0, depth_max_nm=100.0, debug=Fa
         df["Hardness"]      = pd.to_numeric(df["Hardness"],      errors="coerce")
         df["Stiffness"]     = pd.to_numeric(df["Stiffness"],     errors="coerce")
 
-        # Drop rows where Hardness is NaN (your explicit request)
+        # Drop rows where Hardness is NaN
         df = df[~df["Hardness"].isna()].copy()
         # Also drop rows where depth or stiffness are NaN (cannot use them anyway)
         df = df.dropna(subset=["Contact Depth", "Stiffness"])
@@ -218,7 +218,7 @@ def process_test_file(file_path, depth_min_nm=10.0, depth_max_nm=100.0, debug=Fa
         depth_nm = depth_nm[order]
         df = df.iloc[order].reset_index(drop=True)
 
-        # Raw magnitudes (aligned with your plotting script)
+        # Raw magnitudes
         hard_gpa_raw = df["Hardness"].to_numpy(dtype=float) / 1000.0  # MPa -> GPa
         stiff_raw    = df["Stiffness"].to_numpy(dtype=float)          # N/m
 
@@ -407,20 +407,21 @@ def save_pca_explained_variance(pca_stiff, pca_hard, output_path):
         df_hard.to_excel(writer, sheet_name='hardness', index=False)
 
 def proba_entropy(p, eps=1e-12):
-    """Entropia per mostra a partir de probabilitats (més alt = més incertesa)."""
+    """Per-sample Shannon entropy of class probabilities (higher = more uncertain)."""
     p = np.clip(p, eps, 1.0)
     return -np.sum(p * np.log(p), axis=1)
 
 def rf_tree_mc_proba(clf, X_feat, n_passes=300, frac_trees=0.6, random_state=42):
     """
-    'Monte Carlo' sobre arbres del RandomForest.
-    A cada passada, selecciona una fracció d'arbres i calcula la proba mitjana.
+    Tree-resampling dispersion of a Random Forest.
+    In each pass, a fraction of the trees is drawn (with replacement)
+    and their class probabilities are averaged.
 
-    Retorna:
-      mean_proba: (n_samples, n_classes) mitjana de probabilitats
-      std_proba:  (n_samples, n_classes) desviació estàndard de probabilitats
-      entropy:    (n_samples,) entropia de mean_proba
-      p05, p95:   (n_samples, n_classes) percentils 5 i 95 de la distribució MC
+    Returns:
+      mean_proba: (n_samples, n_classes) mean probabilities over passes
+      std_proba:  (n_samples, n_classes) standard deviation over passes
+      entropy:    (n_samples,) entropy of mean_proba
+      p05, p95:   (n_samples, n_classes) 5th and 95th percentiles over passes
     """
     X_feat = np.asarray(X_feat)
     rng = np.random.default_rng(random_state)

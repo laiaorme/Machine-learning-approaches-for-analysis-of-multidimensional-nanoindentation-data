@@ -23,6 +23,7 @@ from torch.utils.data import DataLoader, Subset
 
 # ------------------------------------------------------------
 # Stratified split by class and strain-rate group
+# (alternative; not used for the published model)
 # ------------------------------------------------------------
 
 def split_dataset_stratify_label_and_rate(
@@ -117,7 +118,7 @@ def split_dataset_stratify_label_and_rate(
 
 
 # ------------------------------------------------------------
-# Stratified split by class only
+# Random (unstratified) split, as used for the published model
 # ------------------------------------------------------------
 
 def split_dataset(
@@ -128,16 +129,14 @@ def split_dataset(
     num_workers=4,
     pin_memory=True,
 ):
-    """Split the dataset while preserving class proportions."""
+    """Random unstratified split (1078 curves: 862 train, 216 test)."""
 
     indices = np.arange(len(dataset))
-    y = np.array(dataset.labels, dtype=int)
 
     train_idx, test_idx = train_test_split(
         indices,
         test_size=test_size,
         random_state=random_state,
-        stratify=y,
     )
 
     train_subset = Subset(dataset, train_idx)
@@ -190,7 +189,7 @@ def train_model(
     num_epochs,
     device,
     scheduler,
-    metrics_path="metrics_CNN.xlsx",
+    metrics_path="training_log.xlsx",
 ):
     """Train the model and save performance metrics for each epoch."""
 

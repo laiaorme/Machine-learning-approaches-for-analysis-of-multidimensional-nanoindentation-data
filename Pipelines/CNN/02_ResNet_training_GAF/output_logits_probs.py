@@ -2,8 +2,8 @@
 """
 Export logits and probabilities for the CNN test set.
 
-Loads a trained two-branch ResNet34, recreates the original
-stratified split, and saves per-sample predictions to Excel.
+Loads a trained two-branch ResNet34, recreates the random
+(unstratified) 862/216 split, and saves per-sample predictions to Excel.
 """
 
 from pathlib import Path
@@ -15,7 +15,7 @@ from torchvision import transforms
 
 from custom_dataset import CustomDataset
 from multiresnet34 import MultiResNet34
-from utils import split_dataset_stratify_label_and_rate
+from utils import split_dataset
 
 # ------------------------------------------------------------
 # Project paths
@@ -54,10 +54,6 @@ NUM_CURVES = 2
 BATCH_SIZE = 32
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
-
-# Must match the training split
-MAPS_RATE_SLOW = ("Map-A", "Map-B")
-MAPS_RATE_FAST = ("Map-C", "Map-D")
 
 NUM_WORKERS = 4
 PIN_MEMORY = torch.cuda.is_available()
@@ -109,15 +105,13 @@ def main():
     # --------------------------------------------------------
 
     _, test_loader, _, test_subset = (
-        split_dataset_stratify_label_and_rate(
+        split_dataset(
             dataset,
             batch_size=BATCH_SIZE,
             test_size=TEST_SIZE,
             random_state=RANDOM_STATE,
             num_workers=NUM_WORKERS,
             pin_memory=PIN_MEMORY,
-            maps_rate_slow=MAPS_RATE_SLOW,
-            maps_rate_fast=MAPS_RATE_FAST,
         )
     )
 

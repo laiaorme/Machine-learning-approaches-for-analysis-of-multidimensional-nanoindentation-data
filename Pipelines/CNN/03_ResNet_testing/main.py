@@ -1,5 +1,9 @@
 
-"""Run Monte Carlo dropout inference on the held-out Map-E curves."""
+"""Run Monte Carlo dropout inference on the held-out Map-E curves.
+
+Stored weights, contact depth above 10 nm with no upper limit (the training
+window), T = 35 passes, seed 0 (Methods 3.2.1).
+"""
 
 
 from pathlib import Path
@@ -33,19 +37,21 @@ RESULTS_PATH = (
 
 def main():
     target_curves = ["Hardness", "Stiffness"]
+    # Contact depth in micrometers: every point above 10 nm, no upper limit
     depth_windows = {
-        "Hardness": (0.02, 0.1),
-        "Stiffness": (0.02, 0.1),
+        "Hardness": (0.01, float("inf")),
+        "Stiffness": (0.01, float("inf")),
     }
 
-    early_min_depth = 0.01
+    early_min_depth = 0.011
     min_vals = {"Hardness": 1.0, "Stiffness": 1.0}
-    min_seq_len = 25
+    min_seq_len = 8
     threshold = 0.90
     polyorder = 3
     max_window = 51
     gaf_method = "summation"
     mc_passes = 35
+    mc_seed = 0
     debug_save_gaf = False
 
     col_map = {
@@ -58,6 +64,8 @@ def main():
         raise FileNotFoundError(f"Map-E data directory not found: {DATA_DIR}")
     if not MODEL_PATH.is_file():
         raise FileNotFoundError(f"CNN checkpoint not found: {MODEL_PATH}")
+
+    torch.manual_seed(mc_seed)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")

@@ -54,7 +54,7 @@ def main():
 
     uncertainty_filter = (
         (df["H_mean"] < MAX_PREDICTIVE_ENTROPY)
-        & (df["mutual_info"] <= MAX_MUTUAL_INFORMATION)
+        & (df["mutual_info"] < MAX_MUTUAL_INFORMATION)
         & (df["mean_H"] < MAX_MEAN_ENTROPY)
     )
 

@@ -45,11 +45,13 @@ GAF_METHOD = "summation"
 POLYORDER = 3
 MAX_WINDOW = 51
 
-# Depth windows in micrometers (strict inequalities)
+# Contact-depth windows in micrometers (strict inequalities).
+# Hardness and stiffness: every point above 10 nm contact depth, up to the
+# maximum depth reached by the indent (no upper limit; Methods 3.1).
 DEPTH_WINDOWS = {
     "Load": (0.005, 0.1),
-    "Hardness": (0.02, 0.1),
-    "Stiffness": (0.02, 0.1),
+    "Hardness": (0.01, float("inf")),
+    "Stiffness": (0.01, float("inf")),
 }
 
 # ------------------------------------------------------------
