@@ -1,7 +1,7 @@
 # 06_fib_array: 5 x 5 FIB-sectioned array (KLA iNano)
 
 Analyses of the 20 FIB-sectioned indents in `Data/FIB_array_5x5/` (Supplementary Section 13, Supplementary
-Tables 7 and 8, Discussion). Run from this folder, for example
+Tables 7 and 8, Discussion). Run from any directory, for example
 `python fib_section_depth_bands.py`. Results are written to `Outputs/Validation/06_fib_array/`.
 Environment: the exact RF stack pinned in `requirements.txt` (Python 3.12, scikit-learn 1.5.0, NumPy 1.26.4), which is required by
 `fib_rf_probability.py` to load the stored models.

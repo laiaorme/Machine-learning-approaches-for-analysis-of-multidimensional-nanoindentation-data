@@ -7,7 +7,7 @@ every point above 10 nm contact depth, no upper limit. The network definition an
 `Pipelines/CNN`. Shared helpers are in `_helpers.py`. Results are written to
 `Outputs/Validation/04_cnn_stored_model/`, and intermediate features to its `cache/` subfolder.
 
-Environment: CNN stack (PyTorch 2.6.0 + CUDA 12.4, scikit-learn 1.9.1, pyts 0.14). Run the scripts from
+Environment: CNN stack (PyTorch 2.6.0 + CUDA 12.4, scikit-learn 1.9.1, NumPy 2.5.4, pyts 0.14.1; listed in `requirements-cuda.txt`). With features computed on a CPU instead of the GPU, per-indent values differ by about 1e-5 and all reported values are unchanged. Run the scripts from
 this folder, in numerical order: `s01` writes the feature cache and `s03` writes the Monte Carlo cache that
 later scripts read. The Monte Carlo passes run on the CPU with a seeded `torch.Generator`, so `s03` to `s05`
 reproduce the deposited files exactly.

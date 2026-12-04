@@ -3,7 +3,7 @@
 Independent implementation of the registration of the map E micrograph to the
 25 x 25 indent grid described in Methods Section 3.3 ("SEM registration and phase
 ground truth"), and a check of the deposited per-indent WC area fractions
-against the stated segmentation definition. Run from this folder with the
+against the stated segmentation definition. Run from any directory with the
 RF environment (`requirements.txt`), `sem_registration_mapE.py` first.
 
 | script | what it computes | article location | runtime |

@@ -75,7 +75,7 @@ The main directories have the following purposes:
 | `Pipelines/RF/` | PCA–Random Forest training, prediction, and interpretability |
 | `Pipelines/CNN/` | GASF image generation, ResNet34 training, and evaluation |
 | `Pipelines/Clustering/` | Unsupervised K-means and GMM analysis |
-| `Validation/` | Scripts that recompute the values reported in the article and Supplementary Information (Section 10) |
+| `Validation/` | Scripts that recompute the main values reported in the article and Supplementary Information (Section 10) |
 | `Outputs/` | Trained models, predictions, evaluation results, and validation results |
 
 **The experimental data and generated outputs are not stored directly on GitHub.** The corresponding `Data/` and `Outputs/` contents must be downloaded from Zenodo and unpacked at the repository root, or regenerated using the provided scripts.
@@ -213,7 +213,7 @@ The experimental datasets, trained models, and supporting results can be downloa
 
 Each pipeline includes the scripts required for data preparation, model training or fitting, evaluation, and visualization.
 
-Previously trained models can be reused without repeating the corresponding training stages. The values reported in the article are recomputed by the scripts in `Validation/` (Section 10).
+Previously trained models can be reused without repeating the corresponding training stages. The main values reported in the article are recomputed by the scripts in `Validation/` (Section 10).
 
 ### Training new models
 
@@ -264,7 +264,7 @@ The training workflow follows these stages:
 5. Combine the PCA features and train the Random Forest.
 6. Evaluate the classifier on the held-out test subset.
 
-The trained models, dataset partitions, and evaluation results are stored under `Outputs/RF/`. With the pinned stack, retraining reproduces the stored PCA and Random Forest and their probabilities exactly.
+The trained models, dataset partitions, and evaluation results are stored under `Outputs/RF/`. With the pinned stack, retraining reproduces the stored PCA and Random Forest and their probabilities exactly. Running the scripts of Sections 5.1 and 5.2 overwrites the deposited files in `Outputs/RF/`; keep a copy of the Zenodo `Outputs/` to compare against. The deposited `train_split.csv` is sorted by name, and the deposited map E prediction file keeps only the probability columns.
 
 ### 5.2. Prediction on an independent map
 
@@ -351,7 +351,7 @@ The trained network checkpoint and the per-epoch training log are stored in:
 - `Outputs/CNN/trained_models/Hardmetal-resnet34_custom-2curves.pth`
 - `Outputs/CNN/trained_models/training_log.xlsx`
 
-The deposited test-partition results are stored under `Outputs/CNN/test_set_results/`: `train_split.csv` and `test_split.csv` (the 862 / 216 partition), `test216_predictions_calibration.csv` (per-curve predictions of the stored network on the test partition), and `calibration_test216.json` (calibration results). `output_logits_probs.py` writes its per-curve export, `testsplit_outputs_logits_probs.xlsx`, to the same folder.
+The deposited test-partition results are stored under `Outputs/CNN/test_set_results/`: `train_split.csv` and `test_split.csv` (the 862 / 216 partition), `test216_predictions_calibration.csv` (per-curve predictions of the stored network on the test partition), and `calibration_test216.json` (calibration results). `output_logits_probs.py` writes its per-curve export, `testsplit_outputs_logits_probs.xlsx`, to the same folder. The deposited files in `Outputs/CNN/test_set_results/` and `Outputs/CNN/map_E_predictions/` are outputs of `Validation/04_cnn_stored_model/` (`s02` to `s05`).
 
 ### 6.3. Independent prediction and uncertainty
 
@@ -374,7 +374,7 @@ The deposited Map E results are stored under `Outputs/CNN/map_E_predictions/`:
 - `Results_mapE_MC_T35_seed0.csv`: per-indent mean WC probability, its standard deviation, entropies, mutual information, and eval-mode output for the 624 evaluated indents.
 - `filter_stability.json` and `threshold_grid.csv`: stability of the uncertainty filter and its threshold grid.
 
-`main.py` writes `Results_mapE_MC_logits.xlsx`, the input of `apply_calibration.py` and of the postprocessing scripts. It reproduces the deposited `Results_mapE_MC_T35_seed0.csv` within Monte Carlo noise (r = 0.999, one phase flip in 624), not bit for bit, because the deposited file was generated with a CPU random stream on cached features. `Validation/04_cnn_stored_model/s03_mapE_mc_dropout.py` reproduces the deposited file exactly.
+`main.py` writes `Results_mapE_MC_logits.xlsx`, the input of `apply_calibration.py` and of the postprocessing scripts. It reproduces the deposited `Results_mapE_MC_T35_seed0.csv` within Monte Carlo noise (r = 0.999, one phase flip in 624), not bit for bit, because the deposited file was generated with a CPU random stream on cached features. `Validation/04_cnn_stored_model/s03_mapE_mc_dropout.py` reproduces the deposited file exactly. `main.py` writes all 625 map E tests; test 256 is a failed indent and is excluded in the article (624 indents), so drop it before filtering.
 
 ### 6.4. Postprocessing and visualization
 
@@ -400,7 +400,7 @@ The analysis is implemented using **K-means clustering and Gaussian Mixture Mode
 
 Unlike the supervised RF and CNN workflows, clustering identifies groups based on similarities in the selected features rather than learning predefined WC- and binder-dominated classes.
 
-The article uses K-means with two and three clusters and a two-component GMM, all on the depth-averaged hardness alone. The scripts default to this setting (`H_only`, two clusters).
+The article uses K-means with two and three clusters and a two-component GMM on the depth-averaged hardness (Figure 3d,e; Supplementary Fig. 8a,b). The scripts default to this setting (`H_only`, two clusters). Figure 8a uses a three-component GMM on the depth-averaged hardness and modulus (`FEATURE_MODE = "HE_only"`, `N_CLUSTERS = 3` in `GMM_PCA.py`). The skew-normal mixture and the logistic (H, E) baselines are in `Validation/05_scalar_baselines_and_acquisition/`.
 
 ### 7.1. Input data and feature construction
 
@@ -540,7 +540,7 @@ Outputs/
 │   ├── 01_test_and_mapE_metrics/
 │   ├── 02_rf_robustness/
 │   ├── 03_rf_preprocessing_sensitivity/
-│   ├── 04_cnn_stored_model/         cache/ holds regenerable feature caches
+│   ├── 04_cnn_stored_model/         (cache/ is not deposited; s01 and s03 regenerate it)
 │   ├── 05_scalar_baselines_and_acquisition/
 │   ├── 06_fib_array/
 │   └── 07_sem_registration/
@@ -580,7 +580,7 @@ The workflows were developed and evaluated using the experimental conditions and
 
 ## 10. Validation
 
-The `Validation/` folder contains the scripts that recompute the values reported in the article and its Supplementary Information from the deposited `Data/` and `Outputs/`. Each unit has its own `README.md` listing every script, what it computes, its article location, and its runtime; `Validation/README.md` is the index.
+The `Validation/` folder contains the scripts that recompute the main values reported in the article and its Supplementary Information from the deposited `Data/` and `Outputs/`. Each unit has its own `README.md` listing every script, what it computes, its article location, and its runtime; `Validation/README.md` is the index.
 
 The scripts use repository-relative paths (`ROOT` is the repository root) and need `Data/` and `Outputs/` from Zenodo unpacked at the repository root. They can be run from any directory, for example:
 
@@ -588,7 +588,7 @@ The scripts use repository-relative paths (`ROOT` is the repository root) and ne
 python Validation/01_test_and_mapE_metrics/test_metrics.py
 ```
 
-Results are written to `Outputs/Validation/<unit>/`. `Outputs/Validation/04_cnn_stored_model/cache/` holds feature caches that are regenerated by `s01` and `s03` of that unit.
+Results are written to `Outputs/Validation/<unit>/`. The feature caches in `Outputs/Validation/04_cnn_stored_model/cache/` are not deposited; `s01` and `s03` of that unit regenerate them.
 
 | Unit | What it reproduces | Article / SI location | Environment | Runtime |
 |---|---|---|---|---|
@@ -602,6 +602,7 @@ Results are written to `Outputs/Validation/<unit>/`. `Outputs/Validation/04_cnn_
 
 **What is not reproduced exactly**
 
+- Three lower bounds of the PCA-RF test-partition intervals in Supplementary Table 1 differ in the last digit from `01_test_and_mapE_metrics/test_metrics.py` (balanced accuracy 90.3 printed, 90.1 recomputed; F1 0.914 and 0.913; ROC-AUC 0.984 and 0.983, also quoted in Supplementary Table 4). The printed intervals come from an earlier bootstrap run whose script is not preserved; the difference is within the Monte Carlo error of a 5000-resample interval. Point values and the other bounds are identical.
 - The CNN bootstrap intervals of Supplementary Table 1 come from the training-image (matplotlib) rendering of the 216 test curves, reproduced by `04_cnn_stored_model/s02_test216_and_calibration.py`. `01_test_and_mapE_metrics/test_metrics.py` uses the deposited probabilities of the direct rendering, whose ROC-AUC and Brier lower bounds are 0.001 lower (0.974 and 0.011); point values are identical.
 
 - The retrained-network comparison (Supplementary Section 10, `04_cnn_stored_model/s08`) and the CNN leave-one-condition-out (Supplementary Section 7, network rows of Supplementary Table 2, `s09`) are GPU trainings and are not bit-reproducible. Three reruns of `s08` gave ROC-AUC 0.810 to 0.833, 35 to 42% retained, and r 0.91 to 0.94. `s09` was not rerun for this deposit.
@@ -609,6 +610,8 @@ Results are written to `Outputs/Validation/<unit>/`. `Outputs/Validation/04_cnn_
 - SEM registration: `07_sem_registration/sem_registration_mapE.py` is an independent reimplementation. The deposited per-indent `wc_fraction` comes from the original registration (agreement r = 0.954, 93.9% same phase); `deposited_fraction_consistency.py` checks the deposited values against the stated definition.
 - The surface and sub-surface WC fractions of the Index sheet of the FIB workbook are input data from a manual classification and are not recomputed.
 - Supplementary Section 5 reports 82 indents that differ between the three-component GMM and the three-cluster k-means map; the refitted three-component GMM gives 83, because the partition array drawn in Figure 8a is not deposited.
+- Not covered by a deposited script: the PCA-Random Forest retrained over the window of the network and the forests grown with 21 other seeds (Section 4.5; Supplementary Section 6, post-hoc row of Supplementary Table 1), the cross-condition hardness comparison and the thinning and noise augmentation of Supplementary Section 7, the impression-area check of Supplementary Section 8 and the reliability against the micrograph of Supplementary Section 14 (Supplementary Fig. 10).
+
 
 ## 11. Reference and citation
 
